@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C&#243;digo Alma &middot; Despierta tu Diosa Interna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET Y BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background: #FAF7F2;
+      color: #2C1F3D;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVEGACI&#211;N ===== */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.1rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(250,247,252,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid rgba(138,90,168,0.2);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: #8A5AA8;
+      letter-spacing: 0.03em;
+    }
+    .nav-subtitulo {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #C9956A;
+      display: block;
+      margin-top: 2px;
+    }
+    .nav-enlaces {
+      display: flex; gap: 2.2rem; list-style: none;
+    }
+    .nav-enlaces a {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #2C1F3D;
+      text-decoration: none;
+      opacity: 0.6;
+      transition: all 0.3s;
+    }
+    .nav-enlaces a:hover { opacity: 1; color: #8A5AA8; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      padding: 7rem 2rem 5rem;
+    }
+    .aurora {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,
+        #FAF7FC 0%, #EFE5F5 15%, #E8D5C4 30%,
+        #D8C8ED 45%, #F0E6D3 55%, #E2D4F0 68%,
+        #C8D8E8 82%, #FAF7FC 100%
+      );
+      background-size: 400% 400%;
+      animation: aurora 14s ease infinite;
+    }
+    @keyframes aurora {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .aurora-glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 60%, rgba(138,90,168,0.2) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 30%, rgba(201,149,106,0.15) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 90%, rgba(100,140,180,0.12) 0%, transparent 45%);
+    }
+
+    /* Geometr&#237;a hero */
+    .geo-hero {
+      position: absolute; right: -40px; top: 50%;
+      transform: translateY(-50%);
+      width: 520px; height: 520px;
+      opacity: 0.065;
+      animation: giro-lento 80s linear infinite;
+    }
+    .geo-hero2 {
+      position: absolute; left: -60px; bottom: -60px;
+      width: 320px; height: 320px;
+      opacity: 0.045;
+      animation: giro-inverso 50s linear infinite;
+    }
+    .geo-hero3 {
+      position: absolute; left: 5%; top: 15%;
+      width: 180px; height: 180px;
+      opacity: 0.035;
+      animation: giro-lento 65s linear infinite;
+    }
+    @keyframes giro-lento {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+    @keyframes giro-inverso {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+    @keyframes giro-simple {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes giro-centro {
+      from { transform: translate(-50%,-50%) rotate(0deg); }
+      to   { transform: translate(-50%,-50%) rotate(360deg); }
+    }
+
+    .hero-contenido {
+      position: relative; z-index: 2;
+      text-align: center;
+      max-width: 780px;
+    }
+    .hero-preencabezado {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8A5AA8;
+      margin-bottom: 1.6rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .linea-pre { width: 40px; height: 0.5px; background: #8A5AA8; opacity: 0.5; display: inline-block; }
+    .hero-titulo {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: #2C1F3D;
+      margin-bottom: 0.5rem;
+    }
+    .hero-titulo em  { font-style: italic; color: #8A5AA8; }
+    .hero-titulo .oro { color: #C9956A; }
+    .hero-subtitulo-grande {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #C9956A;
+      margin-bottom: 1.8rem;
+      font-weight: 300;
+    }
+    .hero-descripcion {
+      font-size: 0.93rem;
+      line-height: 1.9;
+      color: #2C1F3D;
+      opacity: 0.62;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+    .hero-frase {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #8A5AA8;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+    .hero-botones { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== BOTONES ===== */
+    .boton-primario {
+      padding: 0.9rem 2.8rem;
+      background: #8A5AA8;
+      border: 1px solid #8A5AA8;
+      color: #FAF7FC;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .boton-primario:hover { background: #6B3F8C; border-color: #6B3F8C; }
+    .boton-borde {
+      padding: 0.9rem 2.8rem;
+      background: transparent;
+      border: 1px solid #C9956A;
+      color: #C9956A;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .boton-borde:hover { background: #C9956A; color: #FAF7F2; }
+
+    /* Scroll hint */
+    .indicador-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .linea-scroll {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, #8A5AA8, transparent);
+      animation: pulso-scroll 2.2s ease-in-out infinite;
+    }
+    @keyframes pulso-scroll { 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+    .texto-scroll { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8A5AA8; opacity: 0.55; }
+
+    /* ===== BANDA SAINT GERMAIN ===== */
+    .banda-germain {
+      background: linear-gradient(135deg, #3D1F5C 0%, #5C2D8C 40%, #7B4AAA 70%, #4A1F6B 100%);
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .banda-germain-geo {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      opacity: 0.08; width: 320px; height: 320px;
+      animation: giro-centro 40s linear infinite;
+    }
+    .banda-germain-geo2 {
+      position: absolute; top: 50%; right: 8%;
+      transform: translateY(-50%);
+      opacity: 0.05; width: 180px; height: 180px;
+      animation: giro-simple 30s linear infinite reverse;
+    }
+    .banda-germain-geo3 {
+      position: absolute; top: 50%; left: 8%;
+      transform: translateY(-50%);
+      opacity: 0.05; width: 180px; height: 180px;
+      animation: giro-simple 30s linear infinite;
+    }
+    .germain-simbolo {
+      font-size: 1.4rem;
+      letter-spacing: 0.5rem;
+      color: rgba(220,180,255,0.5);
+      margin-bottom: 0.5rem;
+      position: relative; z-index: 1;
+    }
+    .germain-etiqueta {
+      font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: #D4A8E8; opacity: 0.8; margin-bottom: 1rem;
+      position: relative; z-index: 1;
+    }
+    .germain-cita {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3vw, 2.2rem);
+      color: #FAF0FF;
+      line-height: 1.6; font-weight: 300;
+      position: relative; z-index: 1;
+      max-width: 700px; margin: 0 auto;
+    }
+    .germain-subtexto {
+      margin-top: 1.4rem;
+      font-size: 0.78rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #C9956A; opacity: 0.9;
+      position: relative; z-index: 1;
+    }
+
+    /* ===== SECCI&#211;N DIRIGIDA ===== */
+    .seccion-dirigida {
+      padding: 6rem 3rem;
+      background: #FAF7FC;
+      display: flex; gap: 5rem; align-items: center;
+    }
+    .geo-dirigida-contenedor {
+      flex: 0 0 300px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; height: 320px;
+    }
+    .texto-dirigida { flex: 1; }
+
+    /* ===== ESTILOS COMUNES ===== */
+    .preencabezado-seccion {
+      font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: #8A5AA8; margin-bottom: 0.9rem;
+    }
+    .titulo-seccion {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300; line-height: 1.2;
+      color: #2C1F3D; margin-bottom: 1.2rem;
+    }
+    .titulo-seccion em { font-style: italic; color: #8A5AA8; }
+    .titulo-seccion .oro { color: #C9956A; }
+    .cuerpo-seccion {
+      font-size: 0.92rem; line-height: 1.9;
+      color: #2C1F3D; opacity: 0.65; max-width: 520px;
+    }
+    .lista-dirigida {
+      list-style: none; margin-top: 1.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+    }
+    .lista-dirigida li {
+      font-size: 0.88rem; color: #2C1F3D; opacity: 0.78;
+      display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.5;
+    }
+    .lista-dirigida li::before {
+      content: '\25C7'; color: #8A5AA8; font-size: 0.7rem; margin-top: 2px; flex-shrink: 0;
+    }
+
+    /* ===== SERVICIOS ===== */
+    .seccion-servicios {
+      padding: 6rem 3rem;
+      background: white;
+      position: relative; overflow: hidden;
+    }
+    .seccion-servicios-geo-fondo {
+      position: absolute; bottom: -120px; right: -120px;
+      opacity: 0.03; width: 500px; height: 500px;
+      animation: giro-simple 90s linear infinite;
+    }
+    .encabezado-servicios { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+    .encabezado-servicios .cuerpo-seccion { margin: 0.8rem auto 0; text-align: center; }
+    .grilla-servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .tarjeta-servicio {
+      background: #FAF7FC;
+      border: 0.5px solid rgba(138,90,168,0.2);
+      padding: 2.5rem 1.8rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tarjeta-servicio::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: linear-gradient(to bottom, #8A5AA8, #C9956A);
+      transition: height 0.4s;
+    }
+    .tarjeta-servicio:hover::before { height: 100%; }
+    .tarjeta-servicio:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(138,90,168,0.1); }
+    .servicio-simbolo {
+      font-size: 1.6rem; margin-bottom: 1rem;
+      color: #8A5AA8; line-height: 1;
+    }
+    .servicio-nombre {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.3rem; color: #2C1F3D;
+      margin-bottom: 0.7rem; font-weight: 400;
+    }
+    .servicio-descripcion {
+      font-size: 0.86rem; line-height: 1.8; color: #2C1F3D; opacity: 0.6;
+    }
+
+    /* ===== MISI&#211;N &middot; VISI&#211;N &middot; VALORES ===== */
+    .seccion-mvv {
+      padding: 6rem 3rem;
+      background: linear-gradient(160deg, #F5EAF8 0%, #EDE5F0 30%, #E8D5C4 60%, #F0EBE0 100%);
+      position: relative; overflow: hidden;
+    }
+    .geo-mvv-fondo {
+      position: absolute; top: -100px; right: -100px;
+      opacity: 0.05; width: 500px; height: 500px;
+      animation: giro-inverso 70s linear infinite;
+    }
+    .geo-mvv-fondo2 {
+      position: absolute; bottom: -80px; left: -80px;
+      opacity: 0.04; width: 380px; height: 380px;
+      animation: giro-simple 55s linear infinite;
+    }
+    .encabezado-mvv { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+    .grilla-mvv {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1050px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .tarjeta-mvv {
+      background: rgba(255,255,255,0.6);
+      border: 0.5px solid rgba(138,90,168,0.2);
+      padding: 2.5rem 2rem;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s;
+    }
+    .tarjeta-mvv:hover { transform: translateY(-3px); }
+    .tarjeta-mvv-simbolo { font-size: 1.4rem; margin-bottom: 1rem; color: #8A5AA8; }
+    .tarjeta-mvv-titulo {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.4rem; color: #2C1F3D;
+      margin-bottom: 0.8rem; font-weight: 400;
+    }
+    .tarjeta-mvv-cuerpo { font-size: 0.88rem; line-height: 1.85; color: #2C1F3D; opacity: 0.65; }
+    .grilla-valores { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.2rem; }
+    .etiqueta-valor {
+      padding: 0.38rem 0.9rem;
+      border: 0.5px solid rgba(138,90,168,0.35);
+      font-size: 0.77rem; letter-spacing: 0.08em;
+      color: #6B3F8C; cursor: default;
+      transition: all 0.3s;
+    }
+    .etiqueta-valor:hover { background: #8A5AA8; color: white; border-color: #8A5AA8; }
+
+    /* ===== FRASES ===== */
+    .seccion-frases {
+      background: #2C1F3D;
+      padding: 5rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .geo-frases {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      opacity: 0.05; width: 650px; height: 650px;
+      animation: giro-centro 100s linear infinite;
+    }
+    .grilla-frases {
+      display: flex; gap: 0;
+      max-width: 1100px; margin: 0 auto;
+      border: 0.5px solid rgba(200,160,230,0.15);
+      position: relative; z-index: 1;
+    }
+    .frase-elemento {
+      flex: 1; padding: 3rem 2rem; text-align: center;
+      border-right: 0.5px solid rgba(200,160,230,0.15);
+      transition: background 0.3s;
+    }
+    .frase-elemento:last-child { border-right: none; }
+    .frase-elemento:hover { background: rgba(138,90,168,0.08); }
+    .frase-texto {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic; font-size: 1.05rem;
+      color: #EDE0F8; line-height: 1.75;
+    }
+    .frase-punto { width: 4px; height: 4px; border-radius: 50%; background: #8A5AA8; margin: 1.2rem auto 0; opacity: 0.8; }
+
+    /* ===== COMUNIDAD ===== */
+    .seccion-comunidad {
+      padding: 7rem 3rem;
+      background: linear-gradient(135deg, #5C2D8C 0%, #3D1F5C 40%, #2C1F3D 100%);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .geo-comunidad {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      opacity: 0.06; width: 750px; height: 750px;
+      animation: giro-centro 120s linear infinite;
+    }
+    .seccion-comunidad .preencabezado-seccion { color: #C4A0D8; position: relative; z-index: 1; }
+    .titulo-comunidad {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 300; color: #FAF0FF;
+      line-height: 1.2; margin-bottom: 1.2rem;
+      position: relative; z-index: 1;
+    }
+    .titulo-comunidad em { font-style: italic; color: #E8C87A; }
+    .descripcion-comunidad {
+      font-size: 0.93rem; line-height: 1.9;
+      color: #D4B8E8; max-width: 480px;
+      margin: 0 auto 3rem;
+      position: relative; z-index: 1;
+    }
+    .botones-comunidad { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .boton-comunidad {
+      display: inline-block; padding: 1rem 3rem;
+      border: 1px solid rgba(220,180,255,0.4);
+      color: #EDE0F8; font-size: 0.75rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.4s; background: transparent;
+    }
+    .boton-comunidad:hover { background: rgba(138,90,168,0.3); border-color: #C4A0D8; color: #FAF0FF; }
+    .boton-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 1rem 2.5rem;
+      background: rgba(37,211,102,0.15);
+      border: 1px solid rgba(37,211,102,0.5);
+      color: #90E8A8; font-size: 0.75rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.4s;
+    }
+    .boton-whatsapp:hover { background: rgba(37,211,102,0.25); border-color: rgba(37,211,102,0.8); color: #B0F0C0; }
+    .icono-ws { font-size: 1.1rem; }
+
+    /* ===== BARRA WHATSAPP FLOTANTE ===== */
+    .flotante-whatsapp {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    }
+    .flotante-whatsapp a {
+      display: flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .flotante-whatsapp a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    }
+    .flotante-whatsapp svg { width: 28px; height: 28px; fill: white; }
+
+    /* ===== PIE DE P&#193;GINA ===== */
+    footer {
+      background: #1A0F2C;
+      border-top: 0.5px solid rgba(138,90,168,0.25);
+      padding: 3rem;
+      display: flex; justify-content: space-between;
+      align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic; font-size: 1.5rem; color: #8A5AA8;
+    }
+    .footer-subtitulo {
+      font-size: 0.63rem; letter-spacing: 0.17em;
+      color: #C4A0D8; opacity: 0.5;
+      text-transform: uppercase; margin-top: 0.3rem;
+    }
+    .footer-centro { text-align: center; }
+    .footer-rayo {
+      font-size: 0.63rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #8A5AA8; opacity: 0.65; margin-bottom: 0.4rem;
+    }
+    .footer-cita {
+      font-family: 'Cormorant Garant', serif;
+      font-style: italic; font-size: 1rem; color: #C4A0D8; opacity: 0.85;
+    }
+    .footer-derecha { text-align: right; }
+    .footer-derechos { font-size: 0.7rem; color: #C4A0D8; opacity: 0.35; }
+    .footer-links { display: flex; gap: 1.5rem; margin-top: 0.5rem; justify-content: flex-end; }
+    .footer-links a {
+      font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #C4A0D8; opacity: 0.4;
+      text-decoration: none; transition: opacity 0.3s;
+    }
+    .footer-links a:hover { opacity: 0.9; }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-enlaces { display: none; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .geo-hero { width: 280px; height: 280px; right: -80px; opacity: 0.04; }
+      .geo-hero2, .geo-hero3 { display: none; }
+      .seccion-dirigida { flex-direction: column; gap: 2rem; padding: 4rem 1.5rem; }
+      .geo-dirigida-contenedor { flex: none; height: 220px; }
+      .seccion-servicios, .seccion-mvv,
+      .seccion-frases, .seccion-comunidad { padding: 4rem 1.5rem; }
+      .grilla-frases { flex-direction: column; }
+      .frase-elemento { border-right: none; border-bottom: 0.5px solid rgba(200,160,230,0.15); }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .footer-derecha { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVEGACI&#211;N ===== -->
+  <nav>
+    <div>
+      <div class="nav-logo">C&#243;digo Alma</div>
+      <span class="nav-subtitulo">Despierta tu Diosa Interna</span>
+    </div>
+    <ul class="nav-enlaces">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotras">Misi&#243;n</a></li>
+      <li><a href="#comunidad">Comunidad</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== WHATSAPP FLOTANTE ===== -->
+  <div class="flotante-whatsapp">
+    <a href="https://wa.me/525560094579" target="_blank" rel="noopener" title="Escr&#237;beme por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero" id="inicio">
+    <div class="aurora"></div>
+    <div class="aurora-glow"></div>
+
+    <!-- Flor de la Vida principal -->
+    <svg class="geo-hero" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="260" cy="260" r="252" stroke="#8A5AA8" stroke-width="0.6"/>
+      <circle cx="260" cy="260" r="200" stroke="#8A5AA8" stroke-width="0.5"/>
+      <!-- P&#233;talos internos -->
+      <circle cx="260" cy="260" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="260" cy="180" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="260" cy="340" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="191" cy="220" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="329" cy="220" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="191" cy="300" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <circle cx="329" cy="300" r="80" stroke="#8A5AA8" stroke-width="0.7"/>
+      <!-- Segunda corona -->
+      <circle cx="260" cy="100" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="260" cy="420" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="122" cy="180" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="398" cy="180" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="122" cy="340" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="398" cy="340" r="80" stroke="#8A5AA8" stroke-width="0.5"/>
+      <!-- Merkaba / Estrella de David -->
+      <polygon points="260,148 322,256 198,256" stroke="#C9956A" stroke-width="0.6" fill="none"/>
+      <polygon points="260,372 198,264 322,264" stroke="#C9956A" stroke-width="0.6" fill="none"/>
+      <!-- L&#237;neas de Metatr&#243;n -->
+      <line x1="260" y1="100" x2="260" y2="420" stroke="#8A5AA8" stroke-width="0.3"/>
+      <line x1="122" y1="180" x2="398" y2="340" stroke="#8A5AA8" stroke-width="0.3"/>
+      <line x1="398" y1="180" x2="122" y2="340" stroke="#8A5AA8" stroke-width="0.3"/>
+      <line x1="80"  y1="260" x2="440" y2="260" stroke="#8A5AA8" stroke-width="0.3"/>
+    </svg>
+
+    <!-- Geometr&#237;a secundaria esquina inferior izquierda -->
+    <svg class="geo-hero2" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <circle cx="160" cy="160" r="152" stroke="#C9956A" stroke-width="0.5"/>
+      <circle cx="160" cy="160" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="160" cy="60"  r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="160" cy="260" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="73"  cy="110" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="247" cy="110" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="73"  cy="210" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="247" cy="210" r="100" stroke="#8A5AA8" stroke-width="0.5"/>
+      <polygon points="160,40 230,155 90,155"  stroke="#C9956A" stroke-width="0.5" fill="none"/>
+      <polygon points="160,280 90,165 230,165" stroke="#C9956A" stroke-width="0.5" fill="none"/>
+    </svg>
+
+    <!-- Estrella peque&#241;a superior izquierda -->
+    <svg class="geo-hero3" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="90" cy="90" r="85"  stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="90" cy="90" r="55"  stroke="#8A5AA8" stroke-width="0.5"/>
+      <polygon points="90,20 130,90 90,160 50,90"  stroke="#C9956A" stroke-width="0.5" fill="none"/>
+      <polygon points="20,90 90,50 160,90 90,130"  stroke="#C9956A" stroke-width="0.5" fill="none"/>
+      <circle cx="90" cy="90" r="20" stroke="#8A5AA8" stroke-width="0.5"/>
+    </svg>
+
+    <div class="hero-contenido">
+      <p class="hero-preencabezado">
+        <span class="linea-pre"></span>
+        C&#243;digo Alma &middot; Despierta tu Diosa Interna
+        <span class="linea-pre"></span>
+      </p>
+      <h1 class="hero-titulo">
+        Cuando una mujer<br>
+        recuerda <em>qui&#233;n es</em>,<br>
+        <span class="oro">transforma todo</span>
+      </h1>
+      <p class="hero-subtitulo-grande">a su alrededor.</p>
+      <p class="hero-descripcion">
+        Un espacio sagrado donde cuerpo, mente, emoci&#243;n y esp&#237;ritu se encuentran para guiarte hacia tu versi&#243;n m&#225;s plena y aut&#233;ntica.
+      </p>
+      <p class="hero-frase">
+        &#8220;La transformaci&#243;n comienza cuando decides volver a ti.&#8221;
+      </p>
+      <div class="hero-botones">
+        <a href="#servicios" class="boton-primario">Comenzar mi camino</a>
+        <a href="#servicios" class="boton-borde">Conocer los servicios</a>
+      </div>
+    </div>
+
+    <div class="indicador-scroll">
+      <span class="texto-scroll">Descubre</span>
+      <div class="linea-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ===== BANDA SAINT GERMAIN ===== -->
+  <div class="banda-germain">
+    <!-- Flor de la Vida central giratoria -->
+    <svg class="banda-germain-geo" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+      <circle cx="160" cy="160" r="155" stroke="white" stroke-width="0.5"/>
+      <circle cx="160" cy="160" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="160" cy="60"  r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="160" cy="260" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="73"  cy="110" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="247" cy="110" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="73"  cy="210" r="100" stroke="white" stroke-width="0.5"/>
+      <circle cx="247" cy="210" r="100" stroke="white" stroke-width="0.5"/>
+      <polygon points="160,50 230,175 90,175"  stroke="#C9956A" stroke-width="0.5" fill="none"/>
+      <polygon points="160,270 90,145 230,145" stroke="#C9956A" stroke-width="0.5" fill="none"/>
+    </svg>
+    <!-- Estrella lateral derecha -->
+    <svg class="banda-germain-geo2" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="90" cy="90" r="84" stroke="white" stroke-width="0.5"/>
+      <polygon points="90,10 160,130 20,130"  stroke="white" stroke-width="0.5" fill="none"/>
+      <polygon points="90,170 20,50 160,50"   stroke="white" stroke-width="0.5" fill="none"/>
+    </svg>
+    <!-- Estrella lateral izquierda -->
+    <svg class="banda-germain-geo3" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="90" cy="90" r="84" stroke="white" stroke-width="0.5"/>
+      <polygon points="90,10 160,130 20,130"  stroke="white" stroke-width="0.5" fill="none"/>
+      <polygon points="90,170 20,50 160,50"   stroke="white" stroke-width="0.5" fill="none"/>
+    </svg>
+
+    <p class="germain-simbolo">&#10022; &#10022; &#10022;</p>
+    <p class="germain-etiqueta">Rayo Violeta &middot; Saint Germain &middot; Llama de la Transmutaci&#243;n</p>
+    <p class="germain-cita">
+      &#8220;Yo Soy la presencia de Dios en acci&#243;n.<br>
+      La llama violeta me transmuta y me libera.&#8221;
+    </p>
+    <p class="germain-subtexto">Transmutaci&#243;n &middot; Libertad &middot; Alquimia Espiritual</p>
+  </div>
+
+  <!-- ===== A QUI&#201;N VA DIRIGIDA ===== -->
+  <section class="seccion-dirigida" id="acerca">
+    <div class="geo-dirigida-contenedor">
+      <!-- Cubo de Metatr&#243;n completo -->
+      <svg viewBox="0 0 300 300" fill="none" style="width:285px; height:285px; opacity:0.16;" aria-hidden="true">
+        <circle cx="150" cy="150" r="142" stroke="#8A5AA8" stroke-width="0.8"/>
+        <circle cx="150" cy="150" r="95"  stroke="#8A5AA8" stroke-width="0.8"/>
+        <circle cx="150" cy="55"  r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <circle cx="150" cy="245" r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <circle cx="68"  cy="102" r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <circle cx="232" cy="102" r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <circle cx="68"  cy="198" r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <circle cx="232" cy="198" r="95"  stroke="#8A5AA8" stroke-width="0.7"/>
+        <!-- Merkaba doble -->
+        <polygon points="150,35 230,185 70,185"  stroke="#C9956A" stroke-width="0.7" fill="none"/>
+        <polygon points="150,265 70,115 230,115" stroke="#C9956A" stroke-width="0.7" fill="none"/>
+        <!-- L&#237;neas del cubo -->
+        <line x1="150" y1="35"  x2="150" y2="265" stroke="#8A5AA8" stroke-width="0.4"/>
+        <line x1="68"  y1="102" x2="232" y2="198" stroke="#8A5AA8" stroke-width="0.4"/>
+        <line x1="232" y1="102" x2="68"  y2="198" stroke="#8A5AA8" stroke-width="0.4"/>
+        <line x1="35"  y1="150" x2="265" y2="150" stroke="#8A5AA8" stroke-width="0.4"/>
+        <!-- C&#237;rculo central -->
+        <circle cx="150" cy="150" r="30" stroke="#C9956A" stroke-width="0.6"/>
+        <circle cx="150" cy="150" r="10" stroke="#8A5AA8" stroke-width="0.6"/>
+      </svg>
+    </div>
+    <div class="texto-dirigida">
+      <p class="preencabezado-seccion">&#191;A qui&#233;n est&#225; dirigida?</p>
+      <h2 class="titulo-seccion">Para mujeres que<br><em>sienten el llamado</em></h2>
+      <p class="cuerpo-seccion">Este espacio es para ti si reconoces alguna de estas experiencias en tu vida:</p>
+      <ul class="lista-dirigida">
+        <li>Sienten ansiedad frecuente</li>
+        <li>Viven con estr&#233;s constante</li>
+        <li>Desean mejorar sus h&#225;bitos</li>
+        <li>Buscan paz interior</li>
+        <li>Quieren sanar emocionalmente</li>
+        <li>Desean crecer espiritualmente</li>
+        <li>Quieren sentirse m&#225;s seguras</li>
+        <li>Buscan gu&#237;a sin ser juzgadas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section class="seccion-servicios" id="servicios">
+    <!-- Geometr&#237;a de fondo -->
+    <svg class="seccion-servicios-geo-fondo" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+      <circle cx="250" cy="250" r="240" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="155" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="250" cy="95"  r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+      <circle cx="250" cy="405" r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+      <circle cx="115" cy="172" r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+      <circle cx="385" cy="172" r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+      <circle cx="115" cy="328" r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+      <circle cx="385" cy="328" r="155" stroke="#8A5AA8" stroke-width="0.3"/>
+    </svg>
+    <div class="encabezado-servicios">
+      <p class="preencabezado-seccion">Lo que encontrar&#225;s</p>
+      <h2 class="titulo-seccion">Herramientas para tu <em>bienestar integral</em></h2>
+      <p class="cuerpo-seccion">Cada pr&#225;ctica es un puente hacia tu versi&#243;n m&#225;s plena. Elige tu camino &#8212; o rec&#243;rrelos todos.</p>
+    </div>
+    <div class="grilla-servicios">
+      <div class="tarjeta-servicio">
+        <div class="servicio-simbolo">&#10022;</div>
+        <h3 class="servicio-nombre">Reiki</h3>
+        <p class="servicio-descripcion">Armoniza tu energ&#237;a y favorece un estado profundo de calma y bienestar desde adentro hacia afuera.</p>
+      </div>
+      <div class="tarjeta-servicio">
+        <div class="servicio-simbolo">&#9790;</div>
+        <h3 class="servicio-nombre">Meditaci&#243;n</h3>
+        <p class="servicio-descripcion">Pr&#225;cticas guiadas para reducir el estr&#233;s, fortalecer tu conexi&#243;n interior y cultivar presencia en cada momento.</p>
+      </div>
+      <div class="tarjeta-servicio">
+        <div class="servicio-simbolo">&#10023;</div>
+        <h3 class="servicio-nombre">Registros Ak&#225;shicos</h3>
+        <p class="servicio-descripcion">Explora patrones y aprendizajes del alma desde una pr&#225;ctica espiritual profunda para favorecer el autoconocimiento.</p>
+      </div>
+      <div class="tarjeta-servicio">
+        <div class="servicio-simbolo">&#9753;</div>
+        <h3 class="servicio-nombre">H&#225;bitos Saludables</h3>
+        <p class="servicio-descripcion">Peque&#241;os cambios diarios que construyen una vida con m&#225;s energ&#237;a, equilibrio y amor propio sostenido.</p>
+      </div>
+      <div class="tarjeta-servicio">
+        <div class="servicio-simbolo">&#10084;</div>
+        <h3 class="servicio-nombre">Comunidad</h3>
+        <p class="servicio-descripcion">Un espacio donde ninguna mujer camina sola. Apoyo, inspiraci&#243;n y conexi&#243;n con otras almas en el camino.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISI&#211;N &middot; VISI&#211;N &middot; VALORES ===== -->
+  <section class="seccion-mvv" id="nosotras">
+    <svg class="geo-mvv-fondo" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+      <circle cx="250" cy="250" r="242" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="250" cy="250" r="160" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="250" cy="90"  r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="250" cy="410" r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="111" cy="170" r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="389" cy="170" r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="111" cy="330" r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <circle cx="389" cy="330" r="160" stroke="#8A5AA8" stroke-width="0.4"/>
+      <polygon points="250,70 370,275 130,275"  stroke="#C9956A" stroke-width="0.5" fill="none"/>
+      <polygon points="250,430 130,225 370,225" stroke="#C9956A" stroke-width="0.5" fill="none"/>
+    </svg>
+    <svg class="geo-mvv-fondo2" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+      <circle cx="190" cy="190" r="182" stroke="#8A5AA8" stroke-width="0.5"/>
+      <circle cx="190" cy="190" r="120" stroke="#C9956A" stroke-width="0.4"/>
+      <polygon points="190,60 275,225 105,225"  stroke="#8A5AA8" stroke-width="0.4" fill="none"/>
+      <polygon points="190,320 105,155 275,155" stroke="#8A5AA8" stroke-width="0.4" fill="none"/>
+      <line x1="190" y1="60" x2="190" y2="320" stroke="#8A5AA8" stroke-width="0.3"/>
+      <line x1="105" y1="155" x2="275" y2="225" stroke="#8A5AA8" stroke-width="0.3"/>
+      <line x1="275" y1="155" x2="105" y2="225" stroke="#8A5AA8" stroke-width="0.3"/>
+    </svg>
+
+    <div class="encabezado-mvv">
+      <p class="preencabezado-seccion">Nuestra esencia</p>
+      <h2 class="titulo-seccion">Misi&#243;n &middot; Visi&#243;n &middot; <em>Valores</em></h2>
+    </div>
+    <div class="grilla-mvv">
+      <div class="tarjeta-mvv">
+        <div class="tarjeta-mvv-simbolo">&#10022;</div>
+        <h3 class="tarjeta-mvv-titulo">Misi&#243;n</h3>
+        <p class="tarjeta-mvv-cuerpo">Crear un espacio de acompa&#241;amiento donde cada mujer pueda volver a escucharse, sanar heridas emocionales, fortalecer su cuerpo, elevar su conciencia y construir h&#225;bitos alineados con la vida que desea crear.</p>
+      </div>
+      <div class="tarjeta-mvv">
+        <div class="tarjeta-mvv-simbolo">&#9728;</div>
+        <h3 class="tarjeta-mvv-titulo">Visi&#243;n</h3>
+        <p class="tarjeta-mvv-cuerpo">Ser una comunidad que inspire a miles de mujeres a vivir con mayor paz, prop&#243;sito y amor propio, integrando la espiritualidad con acciones pr&#225;cticas para el bienestar diario.</p>
+      </div>
+      <div class="tarjeta-mvv">
+        <div class="tarjeta-mvv-simbolo">&#10084;</div>
+        <h3 class="tarjeta-mvv-titulo">Valores</h3>
+        <div class="grilla-valores">
+          <span class="etiqueta-valor">Amor</span>
+          <span class="etiqueta-valor">Empat&#237;a</span>
+          <span class="etiqueta-valor">Bondad</span>
+          <span class="etiqueta-valor">Respeto</span>
+          <span class="etiqueta-valor">Conciencia</span>
+          <span class="etiqueta-valor">Honestidad</span>
+          <span class="etiqueta-valor">Gratitud</span>
+          <span class="etiqueta-valor">Libertad</span>
+          <span class="etiqueta-valor">Equilibrio</span>
+          <span class="etiqueta-valor">Evoluci&#243;n</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FRASES INSPIRADORAS ===== -->
+  <section class="seccion-frases" id="inspiracion">
+    <svg class="geo-frases" viewBox="0 0 650 650" fill="none" aria-hidden="true">
+      <circle cx="325" cy="325" r="315" stroke="white" stroke-width="0.4"/>
+      <circle cx="325" cy="325" r="210" stroke="white" stroke-width="0.4"/>
+      <circle cx="325" cy="115" r="210" stroke="white" stroke-width="0.3"/>
+      <circle cx="325" cy="535" r="210" stroke="white" stroke-width="0.3"/>
+      <circle cx="143" cy="220" r="210" stroke="white" stroke-width="0.3"/>
+      <circle cx="507" cy="220" r="210" stroke="white" stroke-width="0.3"/>
+      <circle cx="143" cy="430" r="210" stroke="white" stroke-width="0.3"/>
+      <circle cx="507" cy="430" r="210" stroke="white" stroke-width="0.3"/>
+      <polygon points="325,90 455,310 195,310"  stroke="#C9956A" stroke-width="0.4" fill="none"/>
+      <polygon points="325,560 195,340 455,340" stroke="#C9956A" stroke-width="0.4" fill="none"/>
+      <line x1="325" y1="90" x2="325" y2="560" stroke="white" stroke-width="0.25"/>
+      <line x1="143" y1="220" x2="507" y2="430" stroke="white" stroke-width="0.25"/>
+      <line x1="507" y1="220" x2="143" y2="430" stroke="white" stroke-width="0.25"/>
+    </svg>
+    <div class="grilla-frases">
+      <div class="frase-elemento">
+        <p class="frase-texto">&#8220;Respira.<br>Conf&#237;a.<br>Fluye.&#8221;</p>
+        <div class="frase-punto"></div>
+      </div>
+      <div class="frase-elemento">
+        <p class="frase-texto">&#8220;Tu energ&#237;a crea<br>la vida que<br>experimentas.&#8221;</p>
+        <div class="frase-punto"></div>
+      </div>
+      <div class="frase-elemento">
+        <p class="frase-texto">&#8220;La paz tambi&#233;n<br>se practica.&#8221;</p>
+        <div class="frase-punto"></div>
+      </div>
+      <div class="frase-elemento">
+        <p class="frase-texto">&#8220;Cada peque&#241;o h&#225;bito<br>es un acto de<br>amor propio.&#8221;</p>
+        <div class="frase-punto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMUNIDAD ===== -->
+  <section class="seccion-comunidad" id="comunidad">
+    <svg class="geo-comunidad" viewBox="0 0 750 750" fill="none" aria-hidden="true">
+      <circle cx="375" cy="375" r="365" stroke="white" stroke-width="0.4"/>
+      <circle cx="375" cy="375" r="245" stroke="white" stroke-width="0.4"/>
+      <circle cx="375" cy="130" r="245" stroke="white" stroke-width="0.3"/>
+      <circle cx="375" cy="620" r="245" stroke="white" stroke-width="0.3"/>
+      <circle cx="163" cy="252" r="245" stroke="white" stroke-width="0.3"/>
+      <circle cx="587" cy="252" r="245" stroke="white" stroke-width="0.3"/>
+      <circle cx="163" cy="498" r="245" stroke="white" stroke-width="0.3"/>
+      <circle cx="587" cy="498" r="245" stroke="white" stroke-width="0.3"/>
+      <polygon points="375,105 510,355 240,355"  stroke="#C9956A" stroke-width="0.4" fill="none"/>
+      <polygon points="375,645 240,395 510,395" stroke="#C9956A" stroke-width="0.4" fill="none"/>
+      <line x1="375" y1="105" x2="375" y2="645" stroke="white" stroke-width="0.3"/>
+      <line x1="163" y1="252" x2="587" y2="498" stroke="white" stroke-width="0.3"/>
+      <line x1="587" y1="252" x2="163" y2="498" stroke="white" stroke-width="0.3"/>
+      <circle cx="375" cy="375" r="80" stroke="white" stroke-width="0.3"/>
+    </svg>
+    <p class="preencabezado-seccion">Comunidad</p>
+    <h2 class="titulo-comunidad">Ninguna mujer<br><em>camina sola</em></h2>
+    <p class="descripcion-comunidad">&#218;nete a una comunidad de mujeres que se acompa&#241;an, inspiran y sostienen mutuamente en el camino hacia el bienestar y la expansi&#243;n del alma.</p>
+    <div class="botones-comunidad">
+      <a href="#contacto" class="boton-comunidad">Unirme a la comunidad</a>
+      <a href="https://wa.me/525560094579" target="_blank" rel="noopener" class="boton-whatsapp">
+        <span class="icono-ws">&#9993;</span> Escribir por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE P&#193;GINA ===== -->
+  <footer id="contacto">
+    <div>
+      <div class="footer-logo">C&#243;digo Alma</div>
+      <p class="footer-subtitulo">Acompa&#241;amiento Integral para Mujeres</p>
+    </div>
+    <div class="footer-centro">
+      <p class="footer-rayo">&#10022; Rayo Violeta &middot; Saint Germain &#10022;</p>
+      <p class="footer-cita">&#8220;Vuelve a ti. Siempre.&#8221;</p>
+    </div>
+    <div class="footer-derecha">
+      <p class="footer-derechos">&#169; 2025 C&#243;digo Alma &middot; Todos los derechos reservados</p>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="https://wa.me/525560094579" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
